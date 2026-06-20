@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Александр · Spras47</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0b0d15;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            padding: 1.5rem;
+            box-shadow: inset 0 0 80px rgba(0, 20, 40, 0.8);
+        }
+
+        .neon-card {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(12, 14, 26, 0.65);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 3rem 1rem 3rem 1rem;
+            padding: 2.8rem 2.5rem;
+            position: relative;
+            box-shadow: 
+                0 0 30px rgba(0, 255, 200, 0.2),
+                0 0 60px rgba(0, 180, 255, 0.1),
+                inset 0 0 20px rgba(0, 255, 200, 0.05);
+            border: 1.5px solid rgba(0, 255, 200, 0.25);
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+            text-align: left;
+            color: #eef5ff;
+        }
+
+        .neon-card:hover {
+            border-color: #4affd0;
+            box-shadow: 
+                0 0 45px rgba(0, 255, 200, 0.4),
+                0 0 90px rgba(0, 180, 255, 0.25),
+                inset 0 0 30px rgba(0, 255, 200, 0.1);
+        }
+
+        .neon-card::before {
+            content: '';
+            position: absolute;
+            top: -1.5px;
+            left: -1.5px;
+            width: 60px;
+            height: 60px;
+            border-top: 4px solid #3effd0;
+            border-left: 4px solid #3effd0;
+            border-radius: 2rem 0 0 0;
+            filter: drop-shadow(0 0 12px #00e0b0);
+            opacity: 0.9;
+            pointer-events: none;
+        }
+
+        .neon-card::after {
+            content: '';
+            position: absolute;
+            bottom: -1.5px;
+            right: -1.5px;
+            width: 60px;
+            height: 60px;
+            border-bottom: 4px solid #3effd0;
+            border-right: 4px solid #3effd0;
+            border-radius: 0 0 2rem 0;
+            filter: drop-shadow(0 0 12px #00e0b0);
+            opacity: 0.9;
+            pointer-events: none;
+        }
+
+        .avatar-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .avatar-icon {
+            font-size: 3.8rem;
+            color: #7fffe0;
+            text-shadow: 0 0 25px #00d4b0, 0 0 50px #00a0ff;
+            background: rgba(0, 255, 200, 0.08);
+            padding: 0.6rem 1rem;
+            border-radius: 2.5rem 0.8rem 2.5rem 0.8rem;
+            border: 1px solid rgba(0, 255, 200, 0.3);
+            backdrop-filter: blur(4px);
+            line-height: 1;
+        }
+
+        .avatar-text h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #c0fff0, #7affd0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(0, 255, 200, 0.3);
+            margin-bottom: 0.15rem;
+        }
+
+        .avatar-text .badge-age {
+            display: inline-block;
+            background: rgba(0, 255, 200, 0.12);
+            border: 1px solid #50ffc0;
+            border-radius: 40px;
+            padding: 0.2rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #b0ffe0;
+            letter-spacing: 0.3px;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 0 15px rgba(0, 255, 200, 0.15);
+        }
+
+        .bio {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin: 1.6rem 0 2rem 0;
+            color: #d0ecff;
+            border-left: 3px solid #3effd0;
+            padding-left: 1.2rem;
+            text-shadow: 0 0 10px rgba(0, 180, 255, 0.15);
+            background: linear-gradient(90deg, rgba(0,255,200,0.03), transparent);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .bio strong {
+            color: #a8ffe0;
+            font-weight: 500;
+            text-shadow: 0 0 20px #00d4b0;
+        }
+
+        .info-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 1.5rem;
+            margin: 2rem 0 2.2rem 0;
+            padding: 0.4rem 0;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: rgba(0, 20, 30, 0.3);
+            padding: 0.5rem 1.2rem 0.5rem 0.8rem;
+            border-radius: 60px;
+            border: 1px solid rgba(0, 255, 200, 0.15);
+            backdrop-filter: blur(2px);
+            font-size: 1rem;
+            color: #cceeff;
+            box-shadow: 0 0 15px rgba(0, 200, 180, 0.05);
+            transition: 0.2s;
+        }
+
+        .info-item i {
+            color: #5fffd0;
+            font-size: 1.2rem;
+            width: 1.8rem;
+            text-align: center;
+            text-shadow: 0 0 18px #00ccaa;
+        }
+
+        .info-item a {
+            color: #b0f5e0;
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(0, 255, 200, 0.25);
+            transition: 0.2s;
+            font-weight: 500;
+        }
+
+        .info-item a:hover {
+            color: #ffffff;
+            border-bottom: 1px solid #00ffc0;
+            text-shadow: 0 0 20px #00ffc0;
+        }
+
+        /* Стиль для квадратной иконки ВК в стиле неона */
+        .vk-neon-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.4rem;
+            height: 1.4rem;
+            font-size: 0.85rem !important;
+            color: #5fffd0 !important;
+            text-shadow: 0 0 18px #00ccaa !important;
+            border: 1.5px solid rgba(0, 255, 200, 0.25);
+            border-radius: 4px;
+            background: rgba(0, 255, 200, 0.05);
+            transition: 0.2s;
+        }
+
+        .info-item:hover .vk-neon-icon {
+            border-color: #4affd0;
+            text-shadow: 0 0 25px #00ffc0 !important;
+            box-shadow: 0 0 20px rgba(0, 255, 200, 0.15);
+        }
+
+        /* Для музыкального блока */
+        .vk-neon-icon-small {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.2rem;
+            height: 1.2rem;
+            font-size: 0.7rem !important;
+            color: #50ffc0 !important;
+            text-shadow: 0 0 15px #00ccaa !important;
+            border: 1.5px solid rgba(0, 255, 200, 0.2);
+            border-radius: 3px;
+            background: rgba(0, 255, 200, 0.04);
+            margin-right: 0.3rem;
+            transition: 0.2s;
+        }
+
+        .music-block .platforms span:hover .vk-neon-icon-small {
+            border-color: #4affd0;
+            text-shadow: 0 0 25px #00ffc0 !important;
+            box-shadow: 0 0 20px rgba(0, 255, 200, 0.15);
+        }
+
+        .github-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(0, 255, 200, 0.06);
+            border: 1.5px solid #40ffc0;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            color: #e0fff0;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-decoration: none;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 0 30px rgba(0, 255, 200, 0.15);
+            transition: all 0.25s ease;
+            letter-spacing: 0.3px;
+            margin: 0.5rem 0 1.8rem 0;
+        }
+
+        .github-btn i {
+            font-size: 1.6rem;
+            color: #80ffd0;
+            text-shadow: 0 0 30px #00ccaa;
+        }
+
+        .github-btn:hover {
+            background: rgba(0, 255, 200, 0.15);
+            border-color: #90ffe0;
+            transform: scale(1.02);
+            box-shadow: 0 0 50px rgba(0, 255, 200, 0.3);
+            color: #ffffff;
+        }
+
+        .music-block {
+            margin: 2.2rem 0 1.2rem 0;
+            padding: 1.2rem 1.8rem;
+            border-radius: 2rem 0.8rem 2rem 0.8rem;
+            background: rgba(0, 30, 40, 0.25);
+            border-left: 4px solid #7effd0;
+            border-right: 1px solid rgba(0, 255, 200, 0.1);
+            backdrop-filter: blur(4px);
+            box-shadow: 0 0 35px rgba(0, 200, 180, 0.08);
+            transition: 0.2s;
+        }
+
+        .music-block:hover {
+            background: rgba(0, 40, 50, 0.3);
+            border-left-color: #b0ffe0;
+        }
+
+        .music-block .label {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #b0ead0;
+            letter-spacing: 0.3px;
+        }
+
+        .music-block .label i {
+            color: #80ffd0;
+            font-size: 1.6rem;
+            text-shadow: 0 0 30px #00ccaa;
+        }
+
+        .music-block .artist-name {
+            font-size: 2rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #b0fff0, #60ffc0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(0, 255, 200, 0.2);
+            letter-spacing: 1px;
+            margin: 0.3rem 0 0.2rem 0;
+        }
+
+        .music-block .platforms {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.2rem;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #b0d8d0;
+        }
+
+        .music-block .platforms i {
+            margin-right: 0.3rem;
+            color: #50ffc0;
+            text-shadow: 0 0 15px #00ccaa;
+        }
+
+        .music-block .platforms span {
+            background: rgba(0, 255, 200, 0.04);
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            border: 1px solid rgba(0, 255, 200, 0.08);
+            transition: 0.2s;
+        }
+
+        .music-block .platforms span:hover {
+            border-color: #40ffc0;
+            background: rgba(0, 255, 200, 0.08);
+        }
+
+        .highlight-neon {
+            color: #a0ffe0;
+            text-shadow: 0 0 20px #00ddb0;
+            font-weight: 500;
+        }
+
+        @media (max-width: 550px) {
+            .neon-card {
+                padding: 2rem 1.2rem;
+                border-radius: 2rem 0.5rem 2rem 0.5rem;
+            }
+            .avatar-text h1 {
+                font-size: 2.2rem;
+            }
+            .bio {
+                font-size: 1rem;
+            }
+            .github-btn {
+                font-size: 1rem;
+                padding: 0.6rem 1.2rem;
+            }
+            .music-block .artist-name {
+                font-size: 1.6rem;
+            }
+            .info-item {
+                font-size: 0.9rem;
+                padding: 0.3rem 0.8rem;
+            }
+            .neon-card::before,
+            .neon-card::after {
+                width: 35px;
+                height: 35px;
+                border-width: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="neon-card">
+
+    <div class="avatar-wrapper">
+        <div class="avatar-icon">
+            <i class="fas fa-code"></i>
+        </div>
+        <div class="avatar-text">
+            <h1>Александр · Spras47</h1>
+            <span class="badge-age"><i class="far fa-calendar-alt" style="margin-right: 6px;"></i> 16 лет · разработчик</span>
+        </div>
+    </div>
+
+    <div class="bio">
+        <i class="fas fa-graduation-cap" style="color: #5fffd0; margin-right: 10px;"></i>
+        Учусь на <strong>разработчика ПО</strong>, есть 1 проект 
+        <i class="fas fa-arrow-right" style="color: #50ffc0; margin: 0 4px;"></i> 
+        <a href="https://github.com/uganda3000/Underground-Arkanoid" target="_blank" style="color: #a0ffe0; text-decoration: none; border-bottom: 1px dashed #40ffc0;">Underground Arkanoid</a>
+    </div>
+
+    <div class="info-grid">
+        <div class="info-item">
+            <i class="fab fa-github"></i>
+            <a href="https://github.com/uganda3000" target="_blank">github.com/uganda3000</a>
+        </div>
+        <div class="info-item">
+            <i class="fab fa-vk vk-neon-icon"></i>
+            <a href="https://vk.com/spras47" target="_blank">vk.com/spras47</a>
+        </div>
+        <div class="info-item">
+            <i class="fab fa-steam"></i>
+            <a href="https://steamcommunity.com/profiles/76561199043745353/" target="_blank">Steam</a>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-map-pin"></i>
+            <span>Россия · UTC+3</span>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-laptop-code"></i>
+            <span>C++ · Python · JS</span>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-music"></i>
+            <span>инструментальная</span>
+        </div>
+    </div>
+
+    <a href="https://github.com/uganda3000/Underground-Arkanoid" class="github-btn" target="_blank">
+        <i class="fab fa-github"></i> 
+        Посмотреть проект
+        <i class="fas fa-arrow-right" style="font-size: 1rem; opacity: 0.8;"></i>
+    </a>
+
+    <div class="music-block">
+        <div class="label">
+            <i class="fas fa-headphones-alt"></i> 
+            <span>инструментальная музыка</span>
+        </div>
+        <div class="artist-name">
+            <i class="fas fa-star" style="font-size: 1.4rem; color: #80ffd0; margin-right: 10px;"></i>
+            Spras47
+        </div>
+        <div class="platforms">
+            <span><i class="fab fa-spotify"></i> Spotify</span>
+            <span><i class="fab fa-youtube"></i> YouTube</span>
+            <span><i class="fas fa-music"></i> Яндекс Музыка</span>
+            <span><i class="fab fa-vk vk-neon-icon-small"></i> ВК Музыка</span>
+            <span style="border-color: #40ffc0; background: rgba(0,255,200,0.08);">
+                <i class="fas fa-check-circle"></i> все основные
+            </span>
+        </div>
+        <div style="margin-top: 0.6rem; font-size: 0.9rem; opacity: 0.7; letter-spacing: 0.2px;">
+            <i class="fas fa-circle" style="color: #50ffc0; font-size: 0.5rem; vertical-align: middle; margin-right: 6px;"></i>
+            слушайте везде, где есть музыка
+        </div>
+    </div>
+
+    <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end; font-size: 0.8rem; opacity: 0.4; gap: 1.2rem; letter-spacing: 1px; border-top: 1px solid rgba(0,255,200,0.05); padding-top: 0.8rem;">
+        <span><i class="fas fa-code"></i> 16 y.o.</span>
+        <span><i class="fas fa-music"></i> Spras47</span>
+        <span><i class="fas fa-sync-alt"></i> 2026</span>
+    </div>
+
+</div>
+
+</body>
+</html>
